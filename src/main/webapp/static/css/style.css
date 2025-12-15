@@ -1,0 +1,66 @@
+/* 基本样式，基于你原来的 chat.jsp 的样式 */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+header {
+    background: #fff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.main-container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    max-width: 1200px;
+    width: 100%;
+    margin: 20px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* 左侧 */
+.sidebar { width: 250px; background: #f7f7f7; border-right: 1px solid #eee; display:flex; flex-direction:column; }
+.sidebar-header { padding: 15px; border-bottom:1px solid #ddd; font-weight:bold; }
+.user-list { list-style:none; padding:0; margin:0; overflow-y:auto; flex:1; }
+.user-list li { padding:10px 15px; cursor:pointer; display:flex; align-items:center; }
+.user-list li:hover, .user-list li.active { background:#e6e6e6; }
+.status-dot { height:8px; width:8px; background:#4caf50; border-radius:50%; margin-right:10px; }
+
+/* 右侧 */
+.chat-area { flex:1; display:flex; flex-direction:column; }
+.messages-box {
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+    background:#fff;
+}
+.message { margin-bottom:15px; display:flex; flex-direction:column; }
+.message.self { align-items:flex-end; }
+.message.other { align-items:flex-start; }
+
+.bubble { max-width:60%; padding:10px 15px; border-radius:15px; word-wrap:break-word; }
+.self .bubble { background:#0084ff; color:white; border-bottom-right-radius:2px; }
+.other .bubble { background:#e4e6eb; color:black; border-bottom-left-radius:2px; }
+.private-tag { font-size:12px; color:#ffeb3b; margin-right:5px; font-weight:bold; }
+
+.msg-info { font-size:12px; color:#999; margin-top:4px; }
+
+/* 输入区 */
+.input-area { padding:20px; border-top:1px solid #eee; background:#fff; display:flex; align-items:center; gap:10px; }
+#target-select { padding:8px; border-radius:6px; border:1px solid #ddd; }
+#msg-input { flex:1; padding:12px; border:1px solid #ddd; border-radius:20px; outline:none; }
+button { padding:10px 25px; background:#0084ff; color:white; border:none; border-radius:20px; cursor:pointer; }
+.logout-btn { background:#ff4757; text-decoration:none; color:white; padding:8px 15px; border-radius:5px; font-size:14px; }
+
+.who { font-size:14px; color:#666; margin-left:10px; }
